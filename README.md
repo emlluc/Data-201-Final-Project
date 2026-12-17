@@ -1,22 +1,21 @@
-# Data-201-Final-Project
+# DATA 201 Final Project: Predicting Climb Difficulty with Neural Networks
 
+## Data Source
+This project utilizes rock climbing route data from the [OpenBeta Climbs Dataset](https://github.com/openbeta/climbing-data).
 
-# Predicting Climb Difficulty
+## Project Description
+In this project, I designed a machine learning workflow using Python and scikit-learn to classify the difficulty level of rock climbing routes into three classes: Beginner, Intermediate, and Advanced. I engineered and cleaned four features (`is_sport`, `is_boulder`, `length_meters`, and `bolts_count`) and split the data into stratified $80\%$ training and $20\%$ test splits. I then trained a baseline multi-class Logistic Regression model and compared it to a Multi-Layer Perceptron (MLP) neural network using various hidden layer sizes ($1$, $5$, $20$, and $50$ hidden units) to evaluate performance differences and computational complexity.
 
-**Data Source:** [OpenBeta Climbs Dataset](https://github.com/openbeta/climbing-data)
+## Key Findings
+- Both the baseline Logistic Regression model and my tuned MLP neural network (using 5, 20, or 50 hidden units) achieved an identical test accuracy of **51.9%**.
+- I chose the baseline Logistic Regression model because it delivers the exact same predictive performance as the MLP while requiring only 15 trainable parameters instead of the neural network's 163 parameters. (less cpu, less likely to overfit, trains faster)
 
-### Project Description
-Using rock climbing route data from OpenBeta, the goal of this project is to train a neural network to predict a climb's difficulty—as whether a route is beginner, intermediate, or advanced—based on route features like length, bolts, and climb type. I prepared the dataset by mapping climbing grades into a simplified three-class target, scaling the numeric predictors, and splitting the data into stratified training and testing sets. I then evaluated the performance of a multi-layer perceptron neural network against a simpler baseline logistic regression model.
+## Final Results Table
 
-### Main Findings
-My neural network did not beat the baseline model, as both models achieved nearly identical overall testing accuracies of approximately 51.9%. Because of this lack of improvement, I selected the baseline logistic regression model as the best choice because it (computationally cheaper, trains faster, and is generally less likely to overfit), utilizing only 15 trainable parameters compared to the 163 parameters required by the neural network.
-
-### Final Results Table
-
-| Hidden Units | Train Accuracy | Test Accuracy | Model Type / Status |
-| :--- | :--- | :--- | :--- |
-| **N/A (Baseline)** | **53.08%** | **51.89%** | **Selected Model (Logistic Regression)** |
-| 1 | 47.08% | 47.23% | MLP (Underfitting) |
-| 5 | 53.15% | 51.68% | MLP |
-| 20 | 53.12% | 51.86% | MLP (Initial Target Architecture) |
-| 50 | 53.08% | 51.89% | MLP |
+| Model Configuration | Train Accuracy | Test Accuracy | Trainable Parameters |
+| :--- | :---: | :---: | :---: |
+| **Baseline Logistic Regression** | **53.1%** | **51.9%** | **15** |
+| Neural Network (1 Hidden Unit) | 47.1% | 47.2% | 11 |
+| Neural Network (5 Hidden Units) | 53.1% | 51.7% | 43 |
+| **Neural Network (20 Hidden Units)** | **53.1%** | **51.9%** | **163** |
+| Neural Network (50 Hidden Units) | 53.1% | 51.9% | 403 |
